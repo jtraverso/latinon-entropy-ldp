@@ -3,10 +3,667 @@ version = "1.0.0"
 defaultTargets = ["SteinerProfilesSolution"]
 
 [[require]]
-name = "KqR75"
-git = "https://github.com/jtraverso/latinon-entropy-ldp.git"
-rev = "ab9f71e846762e488ee8de148154eb258507820e"
-subDir = "preprints/STEINER-PROFILES/05_formalization/lean"
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[require]]
+name = "LatinonEntropy"
+git = "https://github.com/jtraverso/latinon-entropy-ldp-lean.git"
+rev = "ec7025d0ecc2292292f3928183e9f03db420f379"
+
+[[require]]
+name = "refined_absorption"
+git = "https://github.com/jtraverso/refined-absorption-lean.git"
+rev = "0aa8a9838c5b6c7ee4653c0a4fb8b4ced2c29e95"
+
+[[lean_lib]]
+name = "ScaleLP"
+srcDir = "src"
+
+[[lean_lib]]
+name = "JohnsonScalars"
+srcDir = "src"
+
+[[lean_lib]]
+name = "Reconstructed"
+srcDir = "src"
+
+[[lean_lib]]
+name = "TransversalBank"
+srcDir = "src"
+
+[[lean_lib]]
+name = "SignedBlockScalar"
+srcDir = "src"
+
+[[lean_lib]]
+name = "GeneralJohnson"
+srcDir = "src"
+
+[[lean_lib]]
+name = "DistinctTriples"
+srcDir = "src"
+
+[[lean_lib]]
+name = "SignedBlock"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EnergyFactor"
+srcDir = "src"
+
+[[lean_lib]]
+name = "WeightedEnergy"
+srcDir = "src"
+
+[[lean_lib]]
+name = "KqCore"
+srcDir = "src"
+
+[[lean_lib]]
+name = "CliqueGram"
+srcDir = "src"
+
+[[lean_lib]]
+name = "JohnsonAlgebra"
+srcDir = "src"
+
+[[lean_lib]]
+name = "IncidenceAlgebra"
+srcDir = "src"
+
+[[lean_lib]]
+name = "CompleteJohnson"
+srcDir = "src"
+
+[[lean_lib]]
+name = "FiniteProcess"
+srcDir = "src"
+
+[[lean_lib]]
+name = "MatrixPerturbation"
+srcDir = "src"
+
+[[lean_lib]]
+name = "RestrictedInverse"
+srcDir = "src"
+
+[[lean_lib]]
+name = "DeletedGram"
+srcDir = "src"
+
+[[lean_lib]]
+name = "SparseGram"
+srcDir = "src"
+
+[[lean_lib]]
+name = "LoadCorrection"
+srcDir = "src"
+
+[[lean_lib]]
+name = "HostCorrection"
+srcDir = "src"
+
+[[lean_lib]]
+name = "WeightedGreedy"
+srcDir = "src"
+
+[[lean_lib]]
+name = "FiniteAzuma"
+srcDir = "src"
+
+[[lean_lib]]
+name = "OverlapDrift"
+srcDir = "src"
+
+[[lean_lib]]
+name = "MeanEnergy"
+srcDir = "src"
+
+[[lean_lib]]
+name = "ScalarDrift"
+srcDir = "src"
+
+[[lean_lib]]
+name = "TimeEnergy"
+srcDir = "src"
+
+[[lean_lib]]
+name = "CodegreeLoss"
+srcDir = "src"
+
+[[lean_lib]]
+name = "CliqueCodegrees"
+srcDir = "src"
+
+[[lean_lib]]
+name = "GreedyMoments"
+srcDir = "src"
+
+[[lean_lib]]
+name = "GreedyProfile"
+srcDir = "src"
+
+[[lean_lib]]
+name = "PhysicalDrift"
+srcDir = "src"
+
+[[lean_lib]]
+name = "StoppedPhysical"
+srcDir = "src"
+
+[[lean_lib]]
+name = "TypeWeights"
+srcDir = "src"
+
+[[lean_lib]]
+name = "RatioStep"
+srcDir = "src"
+
+[[lean_lib]]
+name = "TypeMartingale"
+srcDir = "src"
+
+[[lean_lib]]
+name = "TypeCovariance"
+srcDir = "src"
+
+[[lean_lib]]
+name = "TypeDrift"
+srcDir = "src"
+
+[[lean_lib]]
+name = "TypeTracking"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EnergyExit"
+srcDir = "src"
+
+[[lean_lib]]
+name = "StoppingGuard"
+srcDir = "src"
+
+[[lean_lib]]
+name = "TypeCounts"
+srcDir = "src"
+
+[[lean_lib]]
+name = "JointCorrection"
+srcDir = "src"
+
+[[lean_lib]]
+name = "ProfileWeights"
+srcDir = "src"
+
+[[lean_lib]]
+name = "ColouredCliques"
+srcDir = "src"
+
+[[lean_lib]]
+name = "PrunedWeights"
+srcDir = "src"
+
+[[lean_lib]]
+name = "GradedColumns"
+srcDir = "src"
+
+[[lean_lib]]
+name = "AffineCellCounts"
+srcDir = "src"
+
+[[lean_lib]]
+name = "SlotProfiles"
+srcDir = "src"
+
+[[lean_lib]]
+name = "SlotPairMargins"
+srcDir = "src"
+
+[[lean_lib]]
+name = "PhysicalProfileLifts"
+srcDir = "src"
+
+[[lean_lib]]
+name = "ProfileBalance"
+srcDir = "src"
+
+[[lean_lib]]
+name = "ResidualSeed"
+srcDir = "src"
+
+[[lean_lib]]
+name = "BankPlacement"
+srcDir = "src"
+
+[[lean_lib]]
+name = "BankCapacity"
+srcDir = "src"
+
+[[lean_lib]]
+name = "PhysicalAffineCell"
+srcDir = "src"
+
+[[lean_lib]]
+name = "PhysicalBank"
+srcDir = "src"
+
+[[lean_lib]]
+name = "BankScales"
+srcDir = "src"
+
+[[lean_lib]]
+name = "BasalBank"
+srcDir = "src"
+
+[[lean_lib]]
+name = "SeedScales"
+srcDir = "src"
+
+[[lean_lib]]
+name = "ReserveDeletion"
+srcDir = "src"
+
+[[lean_lib]]
+name = "GreedyScales"
+srcDir = "src"
+
+[[lean_lib]]
+name = "GreedySchedule"
+srcDir = "src"
+
+[[lean_lib]]
+name = "GreedyHorizon"
+srcDir = "src"
+
+[[lean_lib]]
+name = "TypeTails"
+srcDir = "src"
+
+[[lean_lib]]
+name = "TypeDriftEnvelope"
+srcDir = "src"
+
+[[lean_lib]]
+name = "CumulativeTypeDrift"
+srcDir = "src"
+
+[[lean_lib]]
+name = "TypeCountHorizon"
+srcDir = "src"
+
+[[lean_lib]]
+name = "PrefixTypeTests"
+srcDir = "src"
+
+[[lean_lib]]
+name = "HorizonConcentration"
+srcDir = "src"
+
+[[lean_lib]]
+name = "HorizonCountTheorem"
+srcDir = "src"
+
+[[lean_lib]]
+name = "PhysicalHorizonCounts"
+srcDir = "src"
+
+[[lean_lib]]
+name = "ReserveCuts"
+srcDir = "src"
+
+[[lean_lib]]
+name = "ReserveUpper"
+srcDir = "src"
+
+[[lean_lib]]
+name = "ReserveTails"
+srcDir = "src"
+
+[[lean_lib]]
+name = "ReserveRandom"
+srcDir = "src"
+
+[[lean_lib]]
+name = "ReserveRootLaws"
+srcDir = "src"
+
+[[lean_lib]]
+name = "ReserveExistence"
+srcDir = "src"
+
+[[lean_lib]]
+name = "ReserveScales"
+srcDir = "src"
+
+[[lean_lib]]
+name = "PhysicalReserve"
+srcDir = "src"
+
+[[lean_lib]]
+name = "CoverDown"
+srcDir = "src"
+
+[[lean_lib]]
+name = "CoverPacking"
+srcDir = "src"
+
+[[lean_lib]]
+name = "CoverIteration"
+srcDir = "src"
+
+[[lean_lib]]
+name = "CoverScales"
+srcDir = "src"
+
+[[lean_lib]]
+name = "CoverDegrees"
+srcDir = "src"
+
+[[lean_lib]]
+name = "CoverChoices"
+srcDir = "src"
+
+[[lean_lib]]
+name = "CoverSteps"
+srcDir = "src"
+
+[[lean_lib]]
+name = "CoverRatios"
+srcDir = "src"
+
+[[lean_lib]]
+name = "CoverGuards"
+srcDir = "src"
+
+[[lean_lib]]
+name = "CoverAssembly"
+srcDir = "src"
+
+[[lean_lib]]
+name = "CoverSelectors"
+srcDir = "src"
+
+[[lean_lib]]
+name = "CoverPairSelector"
+srcDir = "src"
+
+[[lean_lib]]
+name = "CoverBudgetScales"
+srcDir = "src"
+
+[[lean_lib]]
+name = "CoverThresholds"
+srcDir = "src"
+
+[[lean_lib]]
+name = "CoverComplete"
+srcDir = "src"
+
+[[lean_lib]]
+name = "CoverTransfer"
+srcDir = "src"
+
+[[lean_lib]]
+name = "PhysicalCover"
+srcDir = "src"
+
+[[lean_lib]]
+name = "BankDefect"
+srcDir = "src"
+
+[[lean_lib]]
+name = "BankSwitch"
+srcDir = "src"
+
+[[lean_lib]]
+name = "BankBudget"
+srcDir = "src"
+
+[[lean_lib]]
+name = "BankDesign"
+srcDir = "src"
+
+[[lean_lib]]
+name = "PrefixPacking"
+srcDir = "src"
+
+[[lean_lib]]
+name = "PrefixRecovery"
+srcDir = "src"
+
+[[lean_lib]]
+name = "PrefixCount"
+srcDir = "src"
+
+[[lean_lib]]
+name = "BankHorizon"
+srcDir = "src"
+
+[[lean_lib]]
+name = "PackingJoin"
+srcDir = "src"
+
+[[lean_lib]]
+name = "PhysicalDivisibility"
+srcDir = "src"
+
+[[lean_lib]]
+name = "CompletionBudget"
+srcDir = "src"
+
+[[lean_lib]]
+name = "BankReserve"
+srcDir = "src"
+
+[[lean_lib]]
+name = "PrefixMass"
+srcDir = "src"
+
+[[lean_lib]]
+name = "PrefixMassScales"
+srcDir = "src"
+
+[[lean_lib]]
+name = "PrefixLogSum"
+srcDir = "src"
+
+[[lean_lib]]
+name = "PrefixProbability"
+srcDir = "src"
+
+[[lean_lib]]
+name = "GoodPrefixProbability"
+srcDir = "src"
+
+[[lean_lib]]
+name = "PrefixCountFromLog"
+srcDir = "src"
+
+[[lean_lib]]
+name = "SeedLog"
+srcDir = "src"
+
+[[lean_lib]]
+name = "TypeScore"
+srcDir = "src"
+
+[[lean_lib]]
+name = "RepairedHostSeed"
+srcDir = "src"
+
+[[lean_lib]]
+name = "PhysicalPrefixScore"
+srcDir = "src"
+
+[[lean_lib]]
+name = "PhysicalPrefixTargets"
+srcDir = "src"
+
+[[lean_lib]]
+name = "PrefixScoreBudget"
+srcDir = "src"
+
+[[lean_lib]]
+name = "CorrectedCompletion"
+srcDir = "src"
+
+[[lean_lib]]
+name = "DesignFibre"
+srcDir = "src"
+
+[[lean_lib]]
+name = "UpperExceptional"
+srcDir = "src"
+
+[[lean_lib]]
+name = "UpperOwners"
+srcDir = "src"
+
+[[lean_lib]]
+name = "UpperReveal"
+srcDir = "src"
+
+[[lean_lib]]
+name = "UpperLogCutoff"
+srcDir = "src"
+
+[[lean_lib]]
+name = "UpperWeightedReveal"
+srcDir = "src"
+
+[[lean_lib]]
+name = "UpperExceptionalWeight"
+srcDir = "src"
+
+[[lean_lib]]
+name = "UpperFootprint"
+srcDir = "src"
+
+[[lean_lib]]
+name = "UpperReference"
+srcDir = "src"
+
+[[lean_lib]]
+name = "UpperEntropyIntegral"
+srcDir = "src"
+
+[[lean_lib]]
+name = "UpperPriorityBox"
+srcDir = "src"
+
+[[lean_lib]]
+name = "UpperPriorityCounts"
+srcDir = "src"
+
+[[lean_lib]]
+name = "UpperPriorityJensen"
+srcDir = "src"
+
+[[lean_lib]]
+name = "UpperPriorityAverage"
+srcDir = "src"
+
+[[lean_lib]]
+name = "UpperGridBound"
+srcDir = "src"
+
+[[lean_lib]]
+name = "UpperGridIntegral"
+srcDir = "src"
+
+[[lean_lib]]
+name = "UpperIntegralBound"
+srcDir = "src"
+
+[[lean_lib]]
+name = "UpperDesignFibre"
+srcDir = "src"
+
+[[lean_lib]]
+name = "UpperUniform"
+srcDir = "src"
+
+[[lean_lib]]
+name = "DesignFibreMass"
+srcDir = "src"
+
+[[lean_lib]]
+name = "UpperEntropyRate"
+srcDir = "src"
+
+[[lean_lib]]
+name = "HostCompletionDefect"
+srcDir = "src"
+
+[[lean_lib]]
+name = "CompletionWithCapacity"
+srcDir = "src"
+
+[[lean_lib]]
+name = "LowerFromHost"
+srcDir = "src"
+
+[[lean_lib]]
+name = "LowerHostScales"
+srcDir = "src"
+
+[[lean_lib]]
+name = "LowerHostEvent"
+srcDir = "src"
+
+[[lean_lib]]
+name = "LowerGeometry"
+srcDir = "src"
+
+[[lean_lib]]
+name = "LowerSeedInputs"
+srcDir = "src"
+
+[[lean_lib]]
+name = "LowerAssembly"
+srcDir = "src"
+
+[[lean_lib]]
+name = "Bilateral"
+srcDir = "src"
+
+[[lean_lib]]
+name = "ExactPairMargins"
+srcDir = "src"
+
+[[lean_lib]]
+name = "OmniBridge"
+srcDir = "src"
+
+[[lean_lib]]
+name = "R75"
+srcDir = "src"
+
+[[lean_lib]]
+name = "QuotaRounding"
+srcDir = "src"
+
+[[lean_lib]]
+name = "ProfileLDPPrinciple"
+srcDir = "src"
+
+[[lean_lib]]
+name = "ProfileTypeLaw"
+srcDir = "src"
+
+[[lean_lib]]
+name = "DesignProfileCounts"
+srcDir = "src"
+
+[[lean_lib]]
+name = "DesignProfileRates"
+srcDir = "src"
+
+[[lean_lib]]
+name = "DesignProfileLDP"
+srcDir = "src"
 
 [[lean_lib]]
 name = "SteinerProfilesChallenge"

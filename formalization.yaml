@@ -1,10 +1,26 @@
 version: v0.4
 project:
   name: Counting Steiner designs with prescribed color profiles
-  description: For a fixed block size and a fixed vertex coloring into classes of linear size, this
-    formalization counts labeled Steiner designs with a prescribed interior integer histogram, bounds
-    all fibers above and proves the induced large-deviation principle at speed equal to the number
-    of blocks.
+  description: >-
+    Labeled Steiner designs S(2,q,n) (sets of q-cliques of K_n covering every pair exactly once)
+    with a vertex coloring into a fixed finite nonempty color set C. Hypotheses and caps, all
+    explicit in the Lean statements: block size q >= 3; every color class has at least rho*n
+    vertices for a fixed rho > 0; the integer type histogram m has exact pair margins (it matches
+    the colored clique counts on every pair); every quota satisfies m(t) >= kappa*B for a fixed
+    kappa > 0, where B = C(n,2)/C(q,2) is the number of blocks; n is admissible, that is
+    C(q,2) divides C(n,2) and q-1 divides n-1; n is sufficiently large. Under these hypotheses
+    (Theorem 1.1) the fiber is nonempty and log of its size equals
+    B*(log C(n-2,q-2) - (C(q,2)-1) - K), with K the relative entropy of m/B against the clique
+    type frequencies, up to a lower error err*n^(2-z)*log n with
+    z = 1/((4*C(q,2)-1)*(2q-1)+2) and an upper error err*n^(2-1/(C(q,2)-1)); the constant err
+    depends on q, rho, kappa and C but not on n or on the coloring. The upper bound alone holds
+    with only q >= 3, the rho*n class sizes and pair-margin consistency, and also covers empty
+    fibers. Corollary 10.1: for colorings whose class frequencies converge to p with all p(c) > 0
+    along admissible orders, the empirical type profile of a uniform design satisfies a
+    large-deviation principle at speed B with rate the relative entropy to the multinomial type
+    law of p, restricted to probability profiles with the same ordered pair margins: an upper
+    bound for closed sets and every real threshold below the infimum of the rate, a lower bound
+    for open sets with every epsilon > 0, and compact rate sublevel sets.
   authors:
   - Juan Pablo Traverso Gianini
   responsible_maintainers:
@@ -52,8 +68,8 @@ automation:
     - ChatGPT/Codex
     tool_setup: Human-directed mathematical development, Lean proof implementation, tactics and editorial
       assistance.
-  notes: The three statement holes belong to SteinerProfilesChallenge. SteinerProfilesSolution imports the unchanged proof modules
-    of the published archive.
+  notes: The three statement holes belong to SteinerProfilesChallenge. SteinerProfilesSolution imports the 162 proof modules
+    of the published archive, vendored under src/ with only the author header added.
 fidelity:
   divergences: The probability formulation quantifies over real thresholds for closed and open events.
     This expresses the manuscript logarithmic bounds along admissible orders, including events of

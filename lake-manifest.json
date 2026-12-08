@@ -11,7 +11,7 @@
       "name": "mathlib",
       "manifestFile": "lake-manifest.json",
       "inputRev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
-      "inherited": true,
+      "inherited": false,
       "configFile": "lakefile.lean"
     },
     {
@@ -119,7 +119,7 @@
       "name": "LatinonEntropy",
       "manifestFile": "lake-manifest.json",
       "inputRev": "ec7025d0ecc2292292f3928183e9f03db420f379",
-      "inherited": true,
+      "inherited": false,
       "configFile": "lakefile.toml"
     },
     {
@@ -131,7 +131,7 @@
       "name": "refined_absorption",
       "manifestFile": "lake-manifest.json",
       "inputRev": "0aa8a9838c5b6c7ee4653c0a4fb8b4ced2c29e95",
-      "inherited": true,
+      "inherited": false,
       "configFile": "lakefile.toml"
     },
     {
@@ -144,18 +144,6 @@
       "manifestFile": "lake-manifest.json",
       "inputRev": "2603197abdbf0a600ec663f6f046f70fbd209d4a",
       "inherited": true,
-      "configFile": "lakefile.toml"
-    },
-    {
-      "url": "https://github.com/jtraverso/latinon-entropy-ldp.git",
-      "type": "git",
-      "subDir": "preprints/STEINER-PROFILES/05_formalization/lean",
-      "scope": "",
-      "rev": "ab9f71e846762e488ee8de148154eb258507820e",
-      "name": "KqR75",
-      "manifestFile": "lake-manifest.json",
-      "inputRev": "ab9f71e846762e488ee8de148154eb258507820e",
-      "inherited": false,
       "configFile": "lakefile.toml"
     }
   ],
