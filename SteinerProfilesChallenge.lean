@@ -213,15 +213,26 @@ namespace KqR75.ProfileLDP
 open Finset Filter Topology ColouredCliques CompleteJohnson PhysicalCompletion SlotPairMargins
 variable {C : Type*} [Fintype C] [DecidableEq C]
 
+/-- Additivity of the ordered pair-margin map. -/
+theorem orderedMargins_map_add (q : ℕ) (X Y : TypeProfile C q → ℝ) :
+    (fun i j => ∑ t, (X + Y) t * (orderedCount t i j : ℝ)) =
+      (fun i j => ∑ t, X t * (orderedCount t i j : ℝ)) +
+        (fun i j => ∑ t, Y t * (orderedCount t i j : ℝ)) := by
+  funext i j
+  simp only [Pi.add_apply, add_mul, Finset.sum_add_distrib]
+
+/-- Homogeneity of the ordered pair-margin map. -/
+theorem orderedMargins_map_smul (q : ℕ) (a : ℝ) (X : TypeProfile C q → ℝ) :
+    (fun i j => ∑ t, (a • X) t * (orderedCount t i j : ℝ)) =
+      (RingHom.id ℝ) a • (fun i j => ∑ t, X t * (orderedCount t i j : ℝ)) := by
+  funext i j
+  simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, mul_assoc, Finset.mul_sum]
+
 /-- The pair-margin matrix with ordered pairs, including twice the same-colour margin. -/
 def orderedMargins (q : ℕ) : (TypeProfile C q → ℝ) →ₗ[ℝ] (C → C → ℝ) where
   toFun Q i j := ∑ t, Q t * (orderedCount t i j : ℝ)
-  map_add' X Y := by
-    funext i j
-    simp only [Pi.add_apply, add_mul, Finset.sum_add_distrib]
-  map_smul' a X := by
-    funext i j
-    simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, mul_assoc, Finset.mul_sum]
+  map_add' := orderedMargins_map_add q
+  map_smul' := orderedMargins_map_smul q
 
 /-- Probability profiles with the same pair margins as the limiting reference law. -/
 def feasible {q : ℕ} (P : TypeProfile C q → ℝ) : Set (TypeProfile C q → ℝ) :=

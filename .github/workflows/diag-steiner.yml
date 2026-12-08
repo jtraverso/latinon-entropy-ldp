@@ -2,7 +2,7 @@ name: Diagnose comparator mismatch
 on:
   push:
     branches: [palomar/steiner-profiles-v1.0]
-    paths: ['.github/workflows/diag-steiner.yml']  # rev 3
+    paths: ['.github/workflows/diag-steiner.yml']  # rev 4
   workflow_dispatch:
 permissions:
   contents: read

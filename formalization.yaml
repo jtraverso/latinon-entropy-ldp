@@ -69,8 +69,8 @@ automation:
     tool_setup: Human-directed mathematical development, Lean proof implementation, tactics and editorial
       assistance.
   notes: The three statement holes belong to SteinerProfilesChallenge. SteinerProfilesSolution imports the 162 proof modules
-    of the published archive, vendored under src/ with the author header added; the two linearity proofs of
-    orderedMargins use an explicit simp only set, identical in the challenge, so that the
+    of the published archive, vendored under src/ with the author header added; the linearity proofs of
+    orderedMargins are stated as two named lemmas, identical in the challenge, so that the
     definition elaborates to the same term.
 fidelity:
   divergences: The probability formulation quantifies over real thresholds for closed and open events.
