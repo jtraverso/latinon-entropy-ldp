@@ -2,7 +2,7 @@ name: Diagnose comparator mismatch
 on:
   push:
     branches: [palomar/steiner-profiles-v1.0]
-    paths: ['.github/workflows/diag-steiner.yml']
+    paths: ['.github/workflows/diag-steiner.yml']  # rev 2
   workflow_dispatch:
 permissions:
   contents: read
@@ -50,7 +50,11 @@ jobs:
                   | _ => "-"
                 out := out ++ s!"=== {n}\nL {ci.levelParams}\nT {ci.type.dbgToString}\nV {v}\n"
                 if !ci.isTheorem then
-                  for c in ci.getUsedConstants do
+                  let ve : Expr := match ci with
+                    | .defnInfo d => d.value
+                    | .opaqueInfo d => d.value
+                    | _ => ci.type
+                  for c in ci.type.getUsedConstants ++ ve.getUsedConstants do
                     if (`KqR75).isPrefixOf c then todo := todo.push c
             IO.println out
 
