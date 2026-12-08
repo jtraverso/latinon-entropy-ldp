@@ -20,10 +20,10 @@ def orderedMargins (q : ℕ) : (TypeProfile C q → ℝ) →ₗ[ℝ] (C → C �
   toFun Q i j := ∑ t, Q t * (orderedCount t i j : ℝ)
   map_add' X Y := by
     funext i j
-    simp [add_mul, sum_add_distrib]
+    simp only [Pi.add_apply, add_mul, Finset.sum_add_distrib]
   map_smul' a X := by
     funext i j
-    simp [mul_assoc, Finset.mul_sum]
+    simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, mul_assoc, Finset.mul_sum]
 
 theorem continuous_orderedMargins (q : ℕ) :
     Continuous (orderedMargins q : (TypeProfile C q → ℝ) → C → C → ℝ) := by
