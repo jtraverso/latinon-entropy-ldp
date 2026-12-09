@@ -18,7 +18,6 @@ open Finset
 /-- An unordered pair of distinct vertices. -/
 abbrev Edge (n : ℕ) := ((univ : Finset (Fin n)).powersetCard 2)
 end KqR75.CompleteJohnson
-
 namespace KqR75.ColouredCliques
 open Finset
 variable {V C : Type*} [DecidableEq V] [Fintype C] [DecidableEq C]
@@ -60,7 +59,6 @@ def pairMargin {n q : ℕ} (colour : Fin n → C) (m : TypeProfile C q → ℝ)
     (e : CompleteJohnson.Edge n) : ℝ :=
   ∑ t, ((∏ i, (t.val i : ℕ).choose (profile colour (e : Finset (Fin n)) i) : ℕ) : ℝ) * m t
 end KqR75.ColouredCliques
-
 namespace KqR75.ProfileWeights
 open Finset
 variable {E B T : Type*} [Fintype E] [DecidableEq E] [Fintype B] [DecidableEq B]
@@ -69,7 +67,6 @@ variable {E B T : Type*} [Fintype E] [DecidableEq E] [Fintype B] [DecidableEq B]
 /-- All blocks of a given type. -/
 def fibre (typeOf : B → T) (t : T) : Finset B := univ.filter fun b => typeOf b = t
 end KqR75.ProfileWeights
-
 namespace KqR75.SparseGram
 open Finset CompleteJohnson
 variable {E V : Type*} [Fintype E] [DecidableEq E] [Fintype V] [DecidableEq V]
@@ -78,7 +75,6 @@ variable {E V : Type*} [Fintype E] [DecidableEq E] [Fintype V] [DecidableEq V]
 def resources (n q : ℕ) (b : ((univ : Finset (Fin n)).powersetCard q)) : Finset (Edge n) :=
   univ.filter fun e => (e : Finset (Fin n)) ⊆ (b : Finset (Fin n))
 end KqR75.SparseGram
-
 namespace KqR75.PhysicalBank
 open Finset ColouredCliques CompleteJohnson SparseGram
 variable {C K : Type*} [Fintype C] [DecidableEq C]
@@ -88,7 +84,6 @@ variable {C K : Type*} [Fintype C] [DecidableEq C]
 def edgeMultiplicity {n q : ℕ} (P : Finset (Clique n q)) (e : Edge n) : ℕ :=
   (P.filter (fun b => e ∈ resources n q b)).card
 end KqR75.PhysicalBank
-
 namespace KqR75.BankCapacity
 open Finset ColouredCliques
 variable {C : Type*} [Fintype C] [DecidableEq C]
@@ -98,7 +93,6 @@ def integerHistogram {n q : ℕ} (colour : Fin n → C) (P : Finset (Clique n q)
     (t : TypeProfile C q) : ℤ :=
   ((P.filter (fun b => cliqueType colour b = t)).card : ℤ)
 end KqR75.BankCapacity
-
 namespace KqR75.PhysicalCompletion
 open Finset ColouredCliques CompleteJohnson PhysicalBank
 
@@ -106,7 +100,6 @@ open Finset ColouredCliques CompleteJohnson PhysicalBank
 def packs {n q : ℕ} (P : Finset (Clique n q)) (A : Finset (Edge n)) : Prop :=
   ∀ e : Edge n, edgeMultiplicity P e = if e ∈ A then 1 else 0
 end KqR75.PhysicalCompletion
-
 namespace KqR75.PhysicalCompletion
 open Finset CompleteJohnson ColouredCliques
 variable {C : Type*} [Fintype C] [DecidableEq C]
@@ -119,7 +112,6 @@ noncomputable def designFibre {n q : ℕ} (colour : Fin n → C) (m : TypeProfil
   exact univ.filter fun P => packs P univ ∧
     ∀ t, BankCapacity.integerHistogram colour P t = m t
 end KqR75.PhysicalCompletion
-
 namespace KqR75.SlotPairMargins
 open Finset ColouredCliques
 variable {C : Type*} [Fintype C] [DecidableEq C]
@@ -132,7 +124,6 @@ diagonal is twice the number of unordered monochromatic pairs. -/
 def orderedCount {q : ℕ} (t : TypeProfile C q) (i j : C) : ℕ :=
   (t.val i : ℕ) * ((t.val j : ℕ) - if i = j then 1 else 0)
 end KqR75.SlotPairMargins
-
 namespace KqR75.PhysicalCompletion
 open Finset ColouredCliques SlotPairMargins
 variable {C : Type*} [Fintype C] [DecidableEq C]
@@ -144,14 +135,12 @@ def ExactPairMargins {n q : ℕ} (colour : Fin n → C) (m : TypeProfile C q →
     ((∏ c, (t.val c : ℕ).choose (demand i j c) : ℕ) : ℤ) * m t) =
     (cliques colour univ (demand i j) : ℤ)
 end KqR75.PhysicalCompletion
-
 namespace KqR75.GreedyScales
 open Finset
 
 /-- Exponent in the uniform lower counting error. -/
 def criticalExponent (q : ℕ) : ℝ := 1 / ((4 * (q.choose 2 : ℝ) - 1) * (2 * (q : ℝ) - 1) + 2)
 end KqR75.GreedyScales
-
 namespace KqR75.ProfileLDP
 open Finset Filter Topology
 
@@ -159,7 +148,6 @@ open Finset Filter Topology
 noncomputable def KL {ι : Type*} [Fintype ι] (Q P : ι → ℝ) : ℝ :=
   ∑ i, Q i * Real.log (Q i / P i)
 end KqR75.ProfileLDP
-
 namespace KqR75.ProfileLDP
 open Finset Filter Topology ColouredCliques CompleteJohnson
 variable {C : Type*} [Fintype C] [DecidableEq C]
@@ -172,7 +160,6 @@ def blockMass (n q : ℕ) : ℝ :=
 def multinomialTypeLaw {q : ℕ} (p : C → ℝ) (t : TypeProfile C q) : ℝ :=
   (q.factorial : ℝ) * ∏ c, p c ^ (t.val c : ℕ) / ((t.val c : ℕ).factorial : ℝ)
 end KqR75.ProfileLDP
-
 namespace KqR75.ProfileLDP
 open Finset Filter Topology ColouredCliques CompleteJohnson PhysicalCompletion
 variable {C : Type*} [Fintype C] [DecidableEq C]
@@ -200,7 +187,6 @@ def profileCount {n q : ℕ} (colour : Fin n → C) (A : Set (TypeProfile C q �
   classical
   exact (((designs q n).filter fun D => profileOf colour D ∈ A).card : ℝ)
 end KqR75.ProfileLDP
-
 namespace KqR75.ProfileLDP
 open Finset Filter Topology ColouredCliques PhysicalCompletion
 variable {C : Type*} [Fintype C] [DecidableEq C]
@@ -208,7 +194,6 @@ variable {C : Type*} [Fintype C] [DecidableEq C]
 /-- Filter of sufficiently large admissible orders. -/
 abbrev admissibleOrders (q : ℕ) : Filter ℕ := atTop ⊓ 𝓟 {n | admissible q n}
 end KqR75.ProfileLDP
-
 namespace KqR75.ProfileLDP
 open Finset Filter Topology ColouredCliques CompleteJohnson PhysicalCompletion SlotPairMargins
 variable {C : Type*} [Fintype C] [DecidableEq C]
@@ -253,7 +238,6 @@ theorem designProfileLDP_probability {q : ℕ} (hq : 3 ≤ q) [Nonempty C]
         profileCount (colour n) G / (designs q n).card) ∧
     ∀ a : ℝ, IsCompact {Q | Q ∈ feasible P ∧ KL Q P ≤ a} := by sorry
 end KqR75.ProfileLDP
-
 namespace KqR75.UpperCounting
 open Filter Finset ColouredCliques CompleteJohnson PhysicalCompletion
 variable {C : Type*} [Fintype C] [DecidableEq C]
@@ -275,7 +259,6 @@ theorem eventually_card_designFibre_upper_entropy (q : ℕ) (hq : 3 ≤ q)
         B * (Real.log ((n - 2).choose (q - 2)) - s - K) +
         err * (n : ℝ) ^ (2 - 1 / s)) := by sorry
 end KqR75.UpperCounting
-
 namespace KqR75.PhysicalCompletion
 open Filter Finset ColouredCliques CompleteJohnson
 variable {C : Type*} [Fintype C] [DecidableEq C] [Nonempty C]
