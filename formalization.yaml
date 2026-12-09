@@ -13,9 +13,13 @@ project:
     B*(log C(n-2,q-2) - (C(q,2)-1) - K), with K the relative entropy of m/B against the clique
     type frequencies, up to a lower error err*n^(2-z)*log n with
     z = 1/((4*C(q,2)-1)*(2q-1)+2) and an upper error err*n^(2-1/(C(q,2)-1)); the constant err
-    depends on q, rho, kappa and C but not on n or on the coloring. The upper bound alone holds
-    with only q >= 3, the rho*n class sizes and pair-margin consistency, and also covers empty
-    fibers. Corollary 10.1: for colorings whose class frequencies converge to p with all p(c) > 0
+    depends on q, rho, kappa and C but not on n or on the coloring. The standalone upper bound
+    holds with only q >= 3, the rho*n class sizes and pair-margin consistency, for every integer
+    quota vector m, and also covers empty fibers. Its exponent uses the same expression K, written
+    with Lean's total Real.log and division. For nonnegative quotas K is the relative entropy of
+    m/B against the clique type frequencies, with 0 log 0 = 0. If some quota is negative, the
+    fiber is empty, the bound is trivial, and K is only the totalized expression, not a relative
+    entropy. The same holds for a positive quota on a type with no cliques. Corollary 10.1: for colorings whose class frequencies converge to p with all p(c) > 0
     along admissible orders, the empirical type profile of a uniform design satisfies a
     large-deviation principle at speed B with rate the relative entropy to the multinomial type
     law of p, restricted to probability profiles with the same ordered pair margins: an upper
@@ -52,7 +56,12 @@ related_formalizations:
   note: Pinned library dependency of the source freeze.
 status:
   scope: The three selected declarations give both sides of the interior count, the upper bound for
-    all fibers and the large-deviation bounds including compact rate sublevels.
+    all fibers and the large-deviation bounds including compact rate sublevels. In the standalone
+    upper bound the exponent B*(log C(n-2,q-2) - (C(q,2)-1) - K) involves the relative entropy K
+    only for nonnegative quotas. A quota vector with a negative entry has an empty fiber, so the
+    bound is trivial, and its exponent is a totalized expression (Lean's Real.log, with
+    log 0 = 0 and log x = log |x|), not a relative entropy. The same applies to a positive quota
+    on a type with no cliques, where the true relative entropy would be infinite.
   sorry_count: 3
   sorry_in_definitions: 0
   axioms:
